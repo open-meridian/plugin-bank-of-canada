@@ -28,7 +28,7 @@ On the deployment's **Data sources** page (deployment admins), for each of
 CORRA, its index, the policy rate and the two curves are each about a record
 named by a code at `boc`: `boc:CORRA`, `boc:CORRA compounded index`,
 `boc:Target for the overnight rate`, `boc:Benchmark bond yields`,
-`boc:Zero-coupon yield curve`. The platform does not seed them yet, and the
-plugin never makes one: the Datasets page's Records tab shows each as not
+`boc:Zero-coupon yield curve`. The plugin never makes one: while your
+deployment does not hold one, the Datasets page's Records tab shows it as not
 held, and its values wait until your deployment holds it. Each currency is
 found by its ISO 4217 code.
