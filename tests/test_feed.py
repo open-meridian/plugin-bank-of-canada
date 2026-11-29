@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from meridian.operations import as_decimal
 from meridian.plugin.v1 import operations_pb2 as ops
 from meridian.suites import Recorder
 
+from bank_of_canada.portal import RATES as RATES_SOURCE
 from bank_of_canada.series import zero_percent, zero_tenor
 
 from conftest import CURVES, FX, HELD, INSTANCE, feed, resolving, want
@@ -117,3 +120,18 @@ def test_nothing_recorded_twice_in_a_process(tmp_path: Path) -> None:
     before = (len(plugin.on("RecordRates")), len(plugin.on("RecordPrices")))
     asyncio.run(work.check())
     assert (len(plugin.on("RecordRates")), len(plugin.on("RecordPrices"))) == before
+
+
+def test_a_range_ending_a_nanosecond_before_midnight_asks_for_no_day_after_it(
+    tmp_path: Path,
+) -> None:
+    toronto = ZoneInfo("America/Toronto")
+    start = datetime(2026, 10, 1, tzinfo=toronto)
+    midnight = datetime(2026, 10, 2, tzinfo=toronto)
+    asked = ops.ObservationsWantedEvent(
+        want_id="w-edge",
+        valid_from_ns=int(start.timestamp()) * 10**9,
+        valid_until_ns=int(midnight.timestamp()) * 10**9 - 1,
+    )
+    days = feed(tmp_path)._days(RATES_SOURCE, asked)
+    assert [d.isoformat() for d in days] == ["2026-10-01"]

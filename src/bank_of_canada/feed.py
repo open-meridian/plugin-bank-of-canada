@@ -486,9 +486,9 @@ class Feed(data.Role):
         if want.business_date:
             return [date.fromisoformat(want.business_date)]
         if want.valid_from_ns or want.valid_until_ns:
-            start = datetime.fromtimestamp(want.valid_from_ns / 1e9, TORONTO).date()
+            start = datetime.fromtimestamp(want.valid_from_ns // 10**9, TORONTO).date()
             until = want.valid_until_ns - 1 if want.valid_until_ns else _ns(self.now())
-            end = datetime.fromtimestamp(until / 1e9, TORONTO).date()
+            end = datetime.fromtimestamp(until // 10**9, TORONTO).date()
             return [start + timedelta(days=n) for n in range((end - start).days + 1)][-MOST_DAYS:]
         latest = self.status.sources[source].latest_day
         return [latest] if latest else []

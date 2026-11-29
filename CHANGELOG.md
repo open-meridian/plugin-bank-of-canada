@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **A range's last day:** a want ending just before midnight in Toronto no longer asks for the day after it (its bounds are read in whole seconds, never through a float).
+
 ## 0.1.0
 
 On open-meridian 0.36.0, contract 30. One plugin for the Bank's Valet API and
