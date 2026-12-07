@@ -8,7 +8,7 @@ lake. It reads the Bank's Valet API and its curve files, and holds the
 `data` role, a data plugin. This is release 0.1.0. How to set it up and use
 it is in [docs/](docs/README.md).
 
-It is built on the SDK it pins, `open-meridian==0.37.1` (contract 30).
+It is built on the SDK it pins, `open-meridian==0.38.0` (contract 31).
 
 ## What it records
 
