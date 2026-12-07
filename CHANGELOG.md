@@ -1,14 +1,13 @@
 # Changelog
 
-## Unreleased
-
-- **A range's last day:** a want ending just before midnight in Toronto no longer asks for the day after it (its bounds are read in whole seconds, never through a float).
-
 ## 0.1.0
+
+SDK 0.38.0, contract 31: runs on a core of contract 31, which refuses older plugins.
 
 On open-meridian 0.36.0, contract 30. One plugin for the Bank's Valet API and
 its zero-coupon curve files.
 
+- **A range's last day:** a want ending just before midnight in Toronto no longer asks for the day after it (its bounds are read in whole seconds, never through a float).
 - **`boc_rates`:** CORRA, a daily `fixing` with its 25th and 75th percentiles
   and total volume; the CORRA Compounded Index, an `index_level` based 12 June
   2020 = 100; the target for the overnight rate, a `fixing`. Actual/365
